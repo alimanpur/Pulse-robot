@@ -1,0 +1,130 @@
+
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1) translateX(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.1) translateX(15px);
+    opacity: 0.6;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 8s ease-in-out infinite;
+}
+
+.bg-glow-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: white;
+  z-index: 0;
+}
+
+.glow-core {
+  position: absolute;
+  top: 20%;
+  left: -10%;
+  width: 75%;
+  height: 60%;
+  filter: blur(80px);
+  background: radial-gradient(circle at center, #FF5F05 0%, rgba(255, 95, 5, 0) 70%);
+}
+
+.glow-wash {
+  position: absolute;
+  top: 25%;
+  left: -15%;
+  width: 140%;
+  height: 45%;
+  filter: blur(120px);
+  transform: rotate(-3deg) scaleX(1.8);
+  background: linear-gradient(90deg, 
+    rgba(255,95,5,0) 0%, 
+    rgba(255,159,28,0.3) 35%, 
+    rgba(255,255,255,0) 100%
+  );
+}
+
+.glow-right {
+  position: absolute;
+  top: 0%;
+  right: 0%;
+  width: 55%;
+  height: 80%;
+  filter: blur(70px);
+  background: radial-gradient(circle, rgba(255,237,213,0.5) 0%, rgba(255,255,255,0) 80%);
+}
+
+
+.robot-frame {
+  position: relative;
+  border-radius: 4.5rem; 
+  overflow: hidden;
+  box-shadow: 0 60px 100px -25px rgba(0,0,0,0.35); 
+  border: 16px solid rgba(255, 255, 255, 0.5); 
+  background-color: #000;
+  max-height: 75vh;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s ease;
+}
+
+.robot-frame:hover {
+    transform: translateY(-5px);
+  box-shadow: 0 70px 110px -20px rgba(0,0,0,0.4);
+}
+
+.footer-container {
+  max-width: 80rem; 
+  margin: 0 auto;
+  width: 100%;
+  padding: 2.5rem 3rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+.footer-links {
+  display: flex;
+  gap: 2.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-links a {
+  transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #FF5F05; 
+}
+
+.copyright {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+@media (max-width: 1024px) {
+  .robot-frame {
+    border-radius: 2.5rem;
+    border-width: 8px;
+    max-height: 50vh;
+  }
+  
+  .footer-container {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+}
